@@ -7,8 +7,10 @@ export const FormComponent = () => {
   const [text, setText] = useState("");
   const [number, setNumber] = useState("");
   const [copyMessage, setCopyMessage] = useState("");
-  const [mustBeNumbers, setMustBeNumbers] = useState("Enter whatsapp number");
   const [countryCode, setCountryCode] = useState("+56");
+  const [error, setError] = useState({
+    onlyNumbers: "Enter WhatsApp number",
+  });
 
   const fullNumber = `${countryCode}${number}`;
 
@@ -50,9 +52,9 @@ export const FormComponent = () => {
     const value = e.target.value;
     if (/^\d*$/.test(value)) {
       setNumber(value);
-      setMustBeNumbers("Enter WhatsApp number");
+      setError({ onlyNumbers: "Enter WhatsApp number" });
     } else {
-      setMustBeNumbers("Write a valid number");
+      setError({ onlyNumbers: "Write a valid number" });
     }
   };
 
@@ -102,14 +104,14 @@ export const FormComponent = () => {
                 <input
                   id="whatsapp-number"
                   className={`input input-bordered mt-1 text-black w-full max-w-md ${
-                    mustBeNumbers === "Write a valid number"
+                    error.onlyNumbers === "Write a valid number"
                       ? "input-error placeholder:text-red-600"
                       : ""
                   }`}
                   type="text"
                   pattern="^\d*$"
                   value={number}
-                  placeholder={mustBeNumbers}
+                  placeholder={error.onlyNumbers}
                   onChange={handleNumberChange}
                   aria-label="Whatsapp Number"
                 />
