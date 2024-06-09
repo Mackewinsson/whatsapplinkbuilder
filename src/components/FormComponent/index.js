@@ -32,6 +32,15 @@ export const FormComponent = () => {
     window.open(link, "_blank");
   };
 
+  const handleNumberChange = (e) => {
+    const value = e.target.value;
+    if (/^[+\d]*$/.test(value)) {
+      setNumber(value);
+    }
+  };
+
+  const isButtonDisabled = !text || !number;
+
   return (
     <div className="flex min-h-full flex-col justify-center px-6 lg:px-8">
       <div className="sm:mx-auto sm:w-full sm:max-w-sm">
@@ -64,9 +73,10 @@ export const FormComponent = () => {
                 id="whatsapp-number"
                 className="mt-1 text-black input input-bordered w-full max-w-md"
                 type="text"
+                pattern="[+\d]*"
                 value={number}
                 placeholder="Enter whatsapp number"
-                onChange={(e) => setNumber(e.target.value)}
+                onChange={handleNumberChange}
                 aria-label="Whatsapp Number"
               />
             </div>
@@ -93,12 +103,13 @@ export const FormComponent = () => {
               onClick={copyLink}
               className="btn btn-primary w-40 mt-10"
               aria-live="polite"
+              disabled={isButtonDisabled}
             >
               {copyMessage || "Copy"}
             </button>
             <button
               type="button"
-              disabled={!text || !number}
+              disabled={isButtonDisabled}
               onClick={openLinkInNewTab}
               className="btn btn-secondary w-40 mt-10"
               aria-live="polite"
