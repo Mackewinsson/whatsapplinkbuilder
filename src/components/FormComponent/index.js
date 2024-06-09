@@ -43,7 +43,7 @@ export const FormComponent = () => {
   };
 
   const openLinkInNewTab = () => {
-    window.open(link, "_blank");
+    window.open(`https://${link}`, "_blank");
   };
 
   const handleNumberChange = (e) => {
