@@ -7,6 +7,26 @@ export const FormComponent = () => {
   const [text, setText] = useState("");
   const [number, setNumber] = useState("");
   const [copyMessage, setCopyMessage] = useState("");
+  const [mustBeNumbers, setMustBeNumbers] = useState("Enter whatsapp number");
+  const [countryCode, setCountryCode] = useState("+56");
+
+  const fullNumber = `${countryCode}${number}`;
+
+  const link = `api.whatsapp.com/send?phone=${fullNumber}&text=${encodeURIComponent(
+    text
+  )}`;
+
+  const countryCodes = {
+    "+1": "USA/Canada (+1)",
+    "+34": "España (+34)",
+    "+51": "Peru (+51)",
+    "+52": "México (+52)",
+    "+54": "Argentina (+54)",
+    "+56": "Chile (+56)",
+    "+57": "Colombia (+57)",
+    "+58": "Venezuela (+58)",
+    // Find an API with telephone prefixes by country
+  };
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -14,9 +34,6 @@ export const FormComponent = () => {
   };
 
   const copyLink = () => {
-    const link = `api.whatsapp.com/send?phone=${number}&text=${encodeURIComponent(
-      text
-    )}`;
     navigator.clipboard.writeText(link).then(() => {
       setCopyMessage("Copied");
       setTimeout(() => {
@@ -26,17 +43,21 @@ export const FormComponent = () => {
   };
 
   const openLinkInNewTab = () => {
-    const link = `https://api.whatsapp.com/send?phone=${number}&text=${encodeURIComponent(
-      text
-    )}`;
     window.open(link, "_blank");
   };
 
   const handleNumberChange = (e) => {
     const value = e.target.value;
-    if (/^[+\d]*$/.test(value)) {
+    if (/^\d*$/.test(value)) {
       setNumber(value);
+      setMustBeNumbers("Enter WhatsApp number");
+    } else {
+      setMustBeNumbers("Write a valid number");
     }
+  };
+
+  const handleCountryCodeChange = (e) => {
+    setCountryCode(e.target.value);
   };
 
   const isButtonDisabled = !text || !number;
@@ -50,11 +71,7 @@ export const FormComponent = () => {
         </h1>
       </div>
       <div className="chat chat-start mt-4">
-        <p className="chat-bubble text-wrap text-xl break-words ...">
-          {`api.whatsapp.com/send?phone=${number}&text=${encodeURIComponent(
-            text
-          )}`}
-        </p>
+        <p className="chat-bubble text-wrap text-xl break-words ...">{link}</p>
       </div>
       <div className="w-full mx-auto max-w-md sm:px-6 lg:px-8">
         <div className="col-10">
@@ -69,16 +86,34 @@ export const FormComponent = () => {
               >
                 Whatsapp Number
               </label>
-              <input
-                id="whatsapp-number"
-                className="mt-1 text-black input input-bordered w-full max-w-md"
-                type="text"
-                pattern="[+\d]*"
-                value={number}
-                placeholder="Enter whatsapp number"
-                onChange={handleNumberChange}
-                aria-label="Whatsapp Number"
-              />
+              <div className="flex w-full">
+                <select
+                  value={countryCode}
+                  onChange={handleCountryCodeChange}
+                  className="select select-bordered text-black mt-1 mr-1 w-full max-w-24 rounded-full"
+                  aria-label="Country Code"
+                >
+                  {Object.entries(countryCodes).map(([code, label]) => (
+                    <option key={code} value={code}>
+                      {countryCode === code ? code : label}
+                    </option>
+                  ))}
+                </select>
+                <input
+                  id="whatsapp-number"
+                  className={`input input-bordered mt-1 text-black w-full max-w-md ${
+                    mustBeNumbers === "Write a valid number"
+                      ? "input-error placeholder:text-red-600"
+                      : ""
+                  }`}
+                  type="text"
+                  pattern="^\d*$"
+                  value={number}
+                  placeholder={mustBeNumbers}
+                  onChange={handleNumberChange}
+                  aria-label="Whatsapp Number"
+                />
+              </div>
             </div>
 
             <div className="w-full mt-4 flex flex-col justify-center items-center">
@@ -102,16 +137,16 @@ export const FormComponent = () => {
               type="button"
               onClick={copyLink}
               className="btn btn-primary w-40 mt-10"
-              aria-live="polite"
               disabled={isButtonDisabled}
+              aria-live="polite"
             >
               {copyMessage || "Copy"}
             </button>
             <button
               type="button"
-              disabled={isButtonDisabled}
               onClick={openLinkInNewTab}
               className="btn btn-secondary w-40 mt-10"
+              disabled={isButtonDisabled}
               aria-live="polite"
             >
               Send
