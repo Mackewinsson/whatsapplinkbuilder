@@ -2,6 +2,7 @@
 import React, { useState } from "react";
 import logo from "@/img/logo.png";
 import Image from "next/image";
+import { countryCodes } from "@/db/db";
 
 export const FormComponent = () => {
   const [text, setText] = useState("");
@@ -17,18 +18,6 @@ export const FormComponent = () => {
   const link = `api.whatsapp.com/send?phone=${fullNumber}&text=${encodeURIComponent(
     text
   )}`;
-
-  const countryCodes = {
-    "+1": "USA/Canada (+1)",
-    "+34": "España (+34)",
-    "+51": "Peru (+51)",
-    "+52": "México (+52)",
-    "+54": "Argentina (+54)",
-    "+56": "Chile (+56)",
-    "+57": "Colombia (+57)",
-    "+58": "Venezuela (+58)",
-    // Find an API with telephone prefixes by country
-  };
 
   const handleSubmit = (e) => {
     e.preventDefault();
